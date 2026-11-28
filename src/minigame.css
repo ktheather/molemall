@@ -138,7 +138,7 @@ kbd{font:inherit;margin-left:auto;font-size:14px;opacity:.75}
 @media(prefers-reduced-motion:reduce){#arenaBoss.pure-brothers-hurt .monster img,#arenaBoss.pure-brothers-hurt:after{animation:none}#arenaBoss.pure-brothers-hurt:after{opacity:1}}
 
 /* Last stage: L (snake in a plush mole mask). Stage before it is always Taetiseo. */
-.arena[data-boss="l"]{background-image:url('../assets/scenes/serpent-theater.webp');background-color:#25122f;background-size:cover;background-position:center}
+.arena[data-boss="l"]{background-image:url('../assets/scenes/louis-witch-castle.svg');background-color:#25122f;background-size:cover;background-position:center}
 #arenaBoss.l-final-fighter{left:29%;width:68%;height:94%;filter:drop-shadow(0 0 25px #c58df588)}
 #arenaBoss.l-final-fighter .monster img{object-fit:contain;max-height:100%;max-width:100%}
 #arenaBoss.l-final-fighter.hit:after{content:'🐍 ✦ 🐍';position:absolute;top:4%;left:26%;font-size:clamp(20px,2.5vw,35px);color:#bce5a6;text-shadow:0 0 18px #89f788;animation:bossLunge .8s ease-out;pointer-events:none}
@@ -149,3 +149,6 @@ kbd{font:inherit;margin-left:auto;font-size:14px;opacity:.75}
 #arenaMoleArt.mfx-battle-root { --mfx-prop-size: clamp(125px, 28vw, 420px); }
 #arenaBossArt.mfx-l { --mfx-prop-size: clamp(135px, 28vw, 420px); }
 #arenaBoss .aiden-jellyfish-orbit { width: 53%; max-width: 320px; }
+
+/* Louis final boss: show the handcrafted witch castle clearly and without blur. */
+.arena[data-boss="l"]{background-image:url('../assets/scenes/louis-witch-castle.svg')!important;background-color:#1b1749;background-size:cover;background-position:center center;background-repeat:no-repeat;}
