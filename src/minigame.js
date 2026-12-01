@@ -1,5 +1,5 @@
 import { tile } from './collectible.js';
-import { mountCombatCharacter, animateCharacter, shouldJacobStun, playCharacterSound } from "./character-fx.js?v=arena4"; // MOLEMALL_CHARACTER_FX
+import { coinBurst, mountCombatCharacter, animateCharacter, shouldJacobStun, playCharacterSound } from "./character-fx.js?v=arena4"; // MOLEMALL_CHARACTER_FX
 // 두더지몰 — 턴 진행 + UI 바인딩
 import { rollDie, resolveAttack } from './rules.js?v=louis-20261126';
 import { startLouisPoison, tickLouisPoison } from './louis-poison.js';
@@ -431,6 +431,14 @@ async function animateCombat(attacker, damage, targetName, onImpact, {phase='att
     effect.style.top = (hitY-field.top)+'px';
   }
   await wait(impactTime);
+  let coins;
+  if (peck) {
+    target.parentElement.insertAdjacentHTML('beforeend',coinBurst());
+    coins = target.parentElement.lastElementChild;
+    coins.style.left = (hitX-field.left)+'px';
+    coins.style.top = (hitY-field.top)+'px';
+    coins.style.setProperty('--scatter-time',(duration-impactTime)+'ms');
+  }
   target.classList.add('hit');
   onImpact?.();
   if (hero && fighter.id === 'aiden' && art.classList.contains('mfx-phase-special')) showBossShock();
@@ -448,6 +456,7 @@ async function animateCombat(attacker, damage, targetName, onImpact, {phase='att
   floater.classList.remove('show');void floater.offsetWidth;floater.classList.add('show');
   $('arenaStatus').textContent=`${targetName} ${fmt(damage)} 피해!`;
   await wait(hasCharacterFx ? duration - impactTime : 600);
+  coins?.remove();
   lunge.cancel();
   finishFx?.();
   finishDefense?.();

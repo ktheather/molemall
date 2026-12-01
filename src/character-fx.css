@@ -373,3 +373,14 @@
   64% {translate:var(--arena-dx,90px) calc(var(--arena-dy,-20px) + 24px);scale:.82}
   82% {translate:calc(var(--arena-dx,90px) - 32px) var(--arena-dy,-20px);scale:.75}
 }
+.nickname-band {position:relative;z-index:6;display:grid;place-items:center;flex:0 0 32px;padding:3px 5%;background:linear-gradient(#32251e,#221916);container-type:inline-size}
+.gold-nameplate {position:relative;width:100%;display:grid;place-items:center;height:23px;color:#392209;background:linear-gradient(120deg,#896125,#fff0b6 29%,#c28e42 66%,#fff2c0);clip-path:polygon(6% 0,94% 0,97% 23%,100% 29%,100% 71%,97% 77%,94% 100%,6% 100%,3% 77%,0 71%,0 29%,3% 23%);font:bold clamp(9px,8cqw,13px)/1.1 system-ui,sans-serif}
+.gold-nameplate::before {content:'';position:absolute;inset:2px;clip-path:inherit;border-block:1px solid #805b25;background:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 3px),linear-gradient(105deg,#aa803d,#ffe5a1 47%,#c79954)}
+.gold-nameplate span {position:relative;white-space:nowrap;text-shadow:0 1px #ffedb6}
+.gold-nameplate .long-nickname {font-size:clamp(8px,6.8cqw,12px)}
+.mfx-card-tile .mfx-mini-trait {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:0;max-height:2.6em;overflow:hidden}
+.peck-coins {position:absolute;z-index:14;pointer-events:none;width:0;height:0}
+.peck-coins i {position:absolute;width:16px;height:16px;background:url('../assets/fx/plush/coin.webp') center/contain no-repeat;opacity:0;animation:peck-scatter var(--scatter-time,360ms) ease-out both}
+.mfx-scene .peck-coins {left:89%;top:72%}
+.mfx-scene .peck-coins i {animation-delay:calc(var(--mfx-duration,1s)*.68)}
+@keyframes peck-scatter {0%{opacity:0;transform:scale(.25)}12%{opacity:1}74%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(175deg) scale(.75)}}

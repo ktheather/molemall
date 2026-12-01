@@ -17,13 +17,8 @@ header,.album {max-width:1000px;margin-inline:auto}
 @media(max-width:700px){body{padding:8px}header{flex-wrap:wrap;gap:8px}.album-spread{grid-template-columns:1fr}.rings{left:11px;width:17px}.album-sheet{padding:8px 5px 8px 15px}.pocket{padding:4px}}
 
 #grid .pocket .mfx-mini-details {
-  flex:0 0 145px; height:145px; display:flex; flex-direction:column;
+  flex:0 0 112px; height:112px; display:flex; flex-direction:column;
 }
-#grid .pocket .mfx-mini-nick {
-  margin:auto 0 0; align-self:flex-start; max-width:100%; white-space:nowrap;
-  overflow:hidden; text-overflow:ellipsis; line-height:1.2;
-}
-#grid .pocket .mfx-mini-trait {min-height:0}
 #grid .pocket .mfx-cover {box-sizing:border-box}
 
 #grid [data-id="tifari"] {--face-width:100%;--face-x:0%;--face-y:0%}

@@ -50,9 +50,21 @@ function portrait(m, alt) {
 
 const heading=m=>m.nickname||m.trait||'두더지 카드';
 const statBadges=m=>statTypes.map(([key,label])=>`<span class="mfx-live-stat">${label} <b>${esc(m.stats?.[key]??'—')}</b></span>`).join('');
+const summaries = {
+ header:'머리를 쪼아 금화를 흩뿌린다.', kimi:'셔터를 눌러 섬광을 터뜨린다.',
+ harper:'검은 태양 아래 키캡을 날린다.', eden:'손짓으로 상대를 밀어붙인다.',
+ hailey:'안경을 쓰고 은사과를 던진다.', andrew:'경례 후 불꽃 슛을 날린다.',
+ ian:'깃발을 들고 사자후를 터뜨린다.', kade:'골육봉으로 치고 방어막을 친다.',
+ olivia:'키미에겐 하트, 션에겐 별빛 안광.', jacob:'광대 인형을 돌리며 따봉!',
+ aiden:'대왕 해파리로 상대를 감전시킨다.', sally:'망치 연타 뒤 다이아몬드가 낙하한다.',
+ z:'가시를 쏘고 헤더를 소환한다.', l:'후드 속에서 독을 뿜는다.',
+ henry:'후드티를 벗고 털코트로 변신한다.', tifari:'더블이면 상대 주위를 웽웽 돈다.'
+};
 function tile(m) {
- return `<div class="mfx-cover">${portrait(m,`${m.name} 상반신`)}</div>
- <div class="mfx-mini-details"><div class="mfx-mini-name">${esc(m.name)}</div><div class="mfx-mini-stats">${statBadges(m)}</div><div class="mfx-mini-trait">${esc(CHARACTER_FX[m.id]?.idle||heading(m))}</div><span class="mfx-mini-nick" title="${esc(heading(m))}">${esc(heading(m))}</span></div>`;
+ const nick = heading(m);
+ return `<div class="nickname-band"><div class="gold-nameplate"><span class="${nick.length > 12 ? 'long-nickname' : ''}">${esc(nick)}</span></div></div>
+ <div class="mfx-cover">${portrait(m,`${m.name} 상반신`)}</div>
+ <div class="mfx-mini-details"><div class="mfx-mini-name">${esc(m.name)}</div><div class="mfx-mini-stats">${statBadges(m)}</div><div class="mfx-mini-trait">${esc(summaries[m.id] || m.trait)}</div></div>`;
 }
 
 export { tile, heading, statBadges, portrait, portraitSource, rosterArt, spritePath, paintedBackdrop };

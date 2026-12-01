@@ -4,7 +4,7 @@ import { battleArt } from './battle-art.js?v=arena4';
  */
 export const CHARACTER_FX = Object.freeze({
   tifari: {label:'토니',accent:'#69afa4',prop:'🪰',idle:'두더지 탈을 쓴 파리',attack:'날개를 떨며 돌진',special:'더블 · 상대 주위를 웽웽 돌기',flow:['두더지로 위장','날갯짓','상대 주위 선회']},
-  header: { label:'헤더', accent:'#7560a8', prop:'🪶', idle:'구름 가방을 멘 흰까마귀', attack:'빠르게 날아올라 상대의 머리를 쪼기', special:'눈에 검은 별이 빛나며 거대화하고 등 뒤에 검은 새의 형상이 피어오름', flow:['흰까마귀','급강하 쪼기','광전사 · 검은 오라'] },
+  header: { label:'헤더', accent:'#7560a8', prop:'🪶', idle:'구름 가방을 멘 흰까마귀', attack:'빠르게 날아올라 머리를 쪼면 금화가 사방으로 튐', special:'눈에 검은 별이 빛나며 거대화하고 등 뒤에 검은 새의 형상이 피어오름', flow:['흰까마귀','급강하 쪼기','광전사 · 검은 오라'] },
   kimi: { label: '키미', accent: '#d79bff', prop: '📸', idle: '리듬을 타며 찰칵찰칵', attack: '셔터·눈부신 플래시', special: '록스타 무대 조명', flow: ['카메라 셔터', '플래시 번쩍', '록스타 조명'] },
   harper: { label: '하퍼', accent: '#f0b735', prop: '⌨️', idle: '기존 외형 그대로 · 눈 밑 다크서클과 지친 표정 · 키보드를 도각도각', attack: '태양이 검게 변하고 키캡 폭발', special: '빠른 돌진과 강타', flow: ['도각도각 키보드', '검은 태양·키캡 폭발', '돌진·강타'] },
   eden: { label: '이든', accent: '#e5b648', prop: '👑', idle: '임원의 여유롭고 단정한 대기', attack: '손짓으로 상대를 밀어붙임', special: '금빛 권위 오라', flow: ['여유로운 임원', '압박 손짓', '황금빛 권위'] },
@@ -62,6 +62,14 @@ export function animationModeFor(mole, { phase = 'attack', opponentName = '', di
   if (id === 'andrew' && diceSum !== null && diceSum === previousDiceSum) return 'special';
   return 'attack';
 }
+export function coinBurst() {
+  const coins = Array.from({length:12}, (_,i) => {
+    const angle = i * Math.PI / 6;
+    const radius = 44 + (i % 3) * 13;
+    return `<i style="--x:${Math.cos(angle)*radius}px;--y:${Math.sin(angle)*radius}px"></i>`;
+  }).join('');
+  return `<span class="peck-coins" aria-hidden="true">${coins}</span>`;
+}
 function layers(id) {
   let extra = '';
   if(id==='jacob') extra += '<div class="mfx-orbit"><img class="mfx-toy mfx-toy-red" src="../assets/fx/toy-red.png" alt=""><img class="mfx-toy mfx-toy-green" src="../assets/fx/toy-green.png" alt=""></div><img class="mfx-ghost" src="../assets/cards/jacob-terror.webp" alt=""><span class="mfx-star-eyes" aria-hidden="true">✴ ✴</span>';
@@ -94,7 +102,7 @@ export function createScene(mole, { mode = 'idle', opponentName = '', compact = 
   return `<div class="mfx-scene mfx-${id} mfx-phase-${mode}${compact?' mfx-compact':''}" data-opponent="${specialOpponent}" style="--mfx-accent:${fx?.accent || '#e9b368'}">
       <div class="mfx-floor"></div><div class="mfx-sparkles" aria-hidden="true">✦　✧　✦</div>
       <img class="mfx-mole-img mfx-base-pose" src="../${$escape(imgSrc)}" alt="${$escape(mole?.name)}" loading="eager">
-      ${layers(id)}
+      ${layers(id)}${id === "header" && mode === "attack" ? coinBurst() : ""}
     </div>`;
 }
 export function mountCombatCharacter(root, mole) {
