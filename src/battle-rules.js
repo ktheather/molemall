@@ -221,12 +221,15 @@ export function applyAction(state, action, rng = Math.random) {
         endTurn(s, rng);
         return ok(s);
       }
+      const buzzed = !!me.buzzed;
+      me.buzzed = false;
+      if (atkCard.id === "tifari" && d1 === d2) op.buzzed = true;
       const STAT_KO = { attack: '공격력', defense: '방어력', dominance: '지배력', empathy: '공감력' };
       const hits = attackCount(atkCard, d1, d2);
       if (hits > 1) log(s, `<span class="fx">⚡ ${atkCard.name} 더블! ${hits}연속 공격!</span>`);
       if (atkCard.id === 'sally') {
         const combo=sallyAttackSequence(rng);
-        const r=resolveAttack(atkCard,defCard,d1,d2,null,{lastOpponentDiceSum:op.lastDiceSum,...(henryLockedAttack?{forceAttackStat:1}:{})});
+        const r=resolveAttack(atkCard,defCard,d1,d2,null,{lastOpponentDiceSum:op.lastDiceSum,buzzed, ...(henryLockedAttack?{forceAttackStat:1}:{})});
         log(s, `<span class="fx">🔨 샐리 연속 공격 ${combo.hitCount}회: ${combo.hits.join('+')} = 6</span>`);
         let applied=0;
         for (const [index,points] of combo.hits.entries()) {
@@ -243,7 +246,7 @@ export function applyAction(state, action, rng = Math.random) {
         s.lastAttack={player:p,attacker:atkCard.id,defender:defCard.id??null,...r,damage:applied,sallyHits:combo.hits,sallyDiamondDamage:combo.diamondDamage,hitCount:combo.hitCount};
       } else for (let h = 0; h < hits && op.hp > 0; h++) {
         const [e1, e2] = h === 0 ? [d1, d2] : [rollDie(rng), rollDie(rng)];   // 2타부터는 새로 굴린다
-        const r = resolveAttack(atkCard, defCard, e1, e2, null, { lastOpponentDiceSum: op.lastDiceSum, ...(henryLockedAttack?{forceAttackStat:1}:{}) });
+        const r = resolveAttack(atkCard, defCard, e1, e2, null, { lastOpponentDiceSum: op.lastDiceSum, buzzed, ...(henryLockedAttack?{forceAttackStat:1}:{}) });
         op.hp = Math.max(0, op.hp - r.damage);
         if (r.louisPoison && h === 0 && op.hp > 0) {
           me.louisPoison = startLouisPoison();
@@ -269,7 +272,7 @@ export function applyAction(state, action, rng = Math.random) {
       if (helperId && op.hp > 0) {
         const helper = s.cards[helperId];
         if (helper) {
-          const bonus = resolveAttack(helper,defCard,d1,d2,null,{lastOpponentDiceSum:op.lastDiceSum,...(henryLockedAttack?{forceAttackStat:1}:{})});
+          const bonus = resolveAttack(helper,defCard,d1,d2,null,{lastOpponentDiceSum:op.lastDiceSum,buzzed, ...(henryLockedAttack?{forceAttackStat:1}:{})});
           const taken = Math.min(op.hp,bonus.damage);
           op.hp = Math.max(0,op.hp-taken);
           s.lastAttack = {player:p, attacker:atkCard.id, defender:defCard.id??null, summoned:helperId, summonedDamage:taken, damage:(s.lastAttack?.damage??0)+taken};

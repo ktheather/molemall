@@ -13,6 +13,7 @@ import { buildBossStages, normalizeClearedBossIds, getUnlockedLevel, canEnterSta
 const DEN_HP = 500; // 두더지 굴(플레이어) 체력
 let data, level = 1, boss, bossHp, denHp, gameOver = false;
 let turnNumber = 1, muted = false, tearTimer, oilTimer, brothersHurtTimer;
+let bossBuzzed = false;
 let lastMoleDiceSum = null, lastBossDiceSum = null;   // 직전 턴 주사위 합 (앤드류 같은 효과용)
 let ianBonusCount = 0;
 let moleLouisPoison = null, bossLouisPoison = null;
@@ -417,7 +418,8 @@ async function animateCombat(attacker, damage, targetName, onImpact, {phase='att
   const impactTime = Math.round(hasCharacterFx ? duration * .68 : 340);
   const attackMs = hasCharacterFx ? duration : 800;
   const ranged = hasCharacterFx && art.querySelector('.mfx-travel, .mfx-quill-track, .mfx-aiden-jellyfish');
-  const fraction = peck ? 1 : ranged ? .12 : .86; // close-range diagonal contact; projectiles cross the gap
+  const buzzing = fighter.id === 'tifari' && art.classList.contains('mfx-phase-special');
+  const fraction = buzzing ? 0 : peck ? 1 : ranged ? .12 : .86; // close-range diagonal contact; projectiles cross the gap
   const lunge = actor.animate([{translate:'0 0'}, ...(peck ? [{translate:`0 ${-sourceBox.height*.35}px`,offset:.26},{translate:`${dx*.9}px ${dy-sourceBox.height*.2}px`,offset:.50}] : []), {
     translate:`${dx*fraction}px ${dy*fraction}px`, offset:impactTime/attackMs
   }, {translate:'0 0'}], {duration:attackMs, easing:'ease-in-out'});
@@ -584,6 +586,7 @@ async function turn() {
     ? { ok: false, reason: `루이스의 휴식 · 남은 ${moleLouisPoison.rest}턴` }
     : checkAttack(mole,m1,m2);
   const moleDiceSum = louisResting ? lastMoleDiceSum : m1+m2;
+  if (chk.ok && mole.id === 'tifari' && m1 === m2) bossBuzzed = true;
   let atk=null;
   if(!chk.ok) {
     $('arenaStatus').textContent=`공격 실패: ${chk.reason}`;
@@ -685,7 +688,8 @@ async function turn() {
     showDice('b',b1,b2);
     // Henry double: opponent's attack STAT (not total damage) is forced to 1 for this counterattack.
     const henryHalo = mole.id==='henry' && chk.ok && m1===m2;
-    const counter=resolveAttack(boss,mole,b1,b2,atk,{lastOpponentDiceSum:lastMoleDiceSum,...(henryHalo?{forceAttackStat:1}:{})});
+    const counter=resolveAttack(boss,mole,b1,b2,atk,{lastOpponentDiceSum:lastMoleDiceSum,buzzed:bossBuzzed,...(henryHalo?{forceAttackStat:1}:{})});
+    bossBuzzed = false;
     if(henryHalo)log('<span class="tag">✨ 헨리 더블! 후광과 미소 → 보스 공격력 1 고정</span>');
     if(mole.id==='kade' && m1===m2){counter.damage=Math.max(0,Math.round((counter.effAttack/2-counter.effDefense*2)*10)/10);log('<span class="tag">🛡️ 케이드 더블: 방어 2배 / 상대 공격 반감</span>');}
     if(mole.id==='kade' && denHp<=DEN_HP*.2){const reroll=rollDie();log(`<span class="tag">🎲 케이드 위기 재굴림: ${reroll}</span>`);if(reroll===1){counter.damage=0;log('<span class="tag">🛡️ 케이드 공격 무효!</span>');}}
@@ -741,6 +745,7 @@ function startStage(nextLevel, { restoreDen = true } = {}) {
   turnNumber = 1;
   lastMoleDiceSum = null;
   lastBossDiceSum = null;
+  bossBuzzed = false;
   bossDieRolledBy = null;
   if (restoreDen || !Number.isFinite(denHp)) denHp = DEN_HP;
   $('nextBtn').hidden = true;

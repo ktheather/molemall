@@ -54,6 +54,7 @@ function conditionMet(when, opponent, ctx) {
   if (when.opponentNotNamePrefix !== undefined && namePrefixMatches(opponent?.name, when.opponentNotNamePrefix)) return false;
   if (when.opponentNameIn !== undefined && !when.opponentNameIn.some(n => namePrefixMatches(opponent?.name, n))) return false;
   if (when.opponentTag !== undefined && !(opponent?.tags ?? []).includes(when.opponentTag)) return false;
+  if (when.opponentWithoutTag && opponent?.tags?.includes(when.opponentWithoutTag)) return false;
   if (when.opponentStat !== undefined) {
     for (const [stat, cmp] of Object.entries(when.opponentStat)) {
       const v = opponent?.stats?.[stat];

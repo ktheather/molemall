@@ -36,6 +36,10 @@ export function resolveAttack(attacker, defender, d1, d2, defenderBonus = null, 
     A.triggered.push({ stat: 'attack', from: A.stats.attack, to: LOUIS_POISON_ATTACK });
     A.stats.attack = LOUIS_POISON_ATTACK;
   }
+  if (opts.buzzed) {
+    A.stats.attack *= 1.3;
+    A.stats.empathy = 0.7;
+  }
   if (Number.isFinite(opts.forceAttackStat)) A.stats.attack = Math.max(0, opts.forceAttackStat);
   const rawAttack  = (A.stats.attack + b.sum) * b.attackMul;
   const effAttack  = Math.max(0, rawAttack - defDominance);

@@ -16,7 +16,8 @@ const rosterArt = {
   sally: [['sally-idle'], ['sally-swing','hammer'], ['sally-drop','diamond']],
   z: [['z-idle'], ['z-spikes','quill'], ['header-berserker','summon-circle']],
   l: [['l-idle'], ['l-reveal','louis-venom'], ['l-reveal','louis-venom']],
-  henry: [['henry-idle'], ['henry-charge','glasses'], ['henry-coat']]
+  henry: [['henry-idle'], ['henry-charge','glasses'], ['henry-coat']],
+  tifari: [['tifari'], ['tifari'], ['tifari']]
 };
 const rows = Object.keys(rosterArt);
 const spritePath = name => {
@@ -35,7 +36,7 @@ function portraitSource(m) {
  return `../assets/cards/${name}.webp`;
 }
 function paintedBackdrop(id, state) {
- const index = rows.indexOf(id);
+ const index = rows.indexOf(id === "tifari" ? "hailey" : id);
  if (index < 0) return '';
  const sheet = Math.floor(index / 5) + 1;
  const y = index % 5 * 25;
@@ -51,7 +52,7 @@ const heading=m=>m.nickname||m.trait||'두더지 카드';
 const statBadges=m=>statTypes.map(([key,label])=>`<span class="mfx-live-stat">${label} <b>${esc(m.stats?.[key]??'—')}</b></span>`).join('');
 function tile(m) {
  return `<div class="mfx-cover">${portrait(m,`${m.name} 상반신`)}</div>
- <div class="mfx-mini-details"><div class="mfx-mini-name">${esc(m.name)}<span class="mfx-mini-nick">${esc(heading(m))}</span></div><div class="mfx-mini-stats">${statBadges(m)}</div><div class="mfx-mini-trait">${esc(CHARACTER_FX[m.id]?.idle||heading(m))}</div></div>`;
+ <div class="mfx-mini-details"><div class="mfx-mini-name">${esc(m.name)}</div><div class="mfx-mini-stats">${statBadges(m)}</div><div class="mfx-mini-trait">${esc(CHARACTER_FX[m.id]?.idle||heading(m))}</div><span class="mfx-mini-nick" title="${esc(heading(m))}">${esc(heading(m))}</span></div>`;
 }
 
 export { tile, heading, statBadges, portrait, portraitSource, rosterArt, spritePath, paintedBackdrop };

@@ -364,3 +364,12 @@
 @keyframes crow-grow {from{scale:.79}to{scale:1.32}}
 @keyframes crow-shadow {from{scale:.79;opacity:0}to{scale:1.65;opacity:.94;filter:drop-shadow(-8px -12px 12px black) drop-shadow(10px -16px 16px #302334)}}
 .mfx-z.mfx-phase-special .mfx-z-circle {filter:drop-shadow(0 0 3px #dacbff) drop-shadow(0 0 10px #8a75ac)}
+
+.mfx-tifari.mfx-phase-special > .mfx-base-pose {animation:tifari-orbit var(--mfx-duration,1.2s) both}
+@keyframes tifari-orbit {
+  0%,100% {translate:0 0}
+  22% {translate:calc(var(--arena-dx,90px) - 24px) calc(var(--arena-dy,-20px) - 28px);scale:.72}
+  43% {translate:calc(var(--arena-dx,90px) + 36px) var(--arena-dy,-20px);scale:.62}
+  64% {translate:var(--arena-dx,90px) calc(var(--arena-dy,-20px) + 24px);scale:.82}
+  82% {translate:calc(var(--arena-dx,90px) - 32px) var(--arena-dy,-20px);scale:.75}
+}

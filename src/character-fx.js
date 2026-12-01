@@ -3,6 +3,7 @@ import { battleArt } from './battle-art.js?v=arena4';
  * No game state is mutated here. Stat/turn changes live in the battle engine.
  */
 export const CHARACTER_FX = Object.freeze({
+  tifari: {label:'토니',accent:'#69afa4',prop:'🪰',idle:'두더지 탈을 쓴 파리',attack:'날개를 떨며 돌진',special:'더블 · 상대 주위를 웽웽 돌기',flow:['두더지로 위장','날갯짓','상대 주위 선회']},
   header: { label:'헤더', accent:'#7560a8', prop:'🪶', idle:'구름 가방을 멘 흰까마귀', attack:'빠르게 날아올라 상대의 머리를 쪼기', special:'눈에 검은 별이 빛나며 거대화하고 등 뒤에 검은 새의 형상이 피어오름', flow:['흰까마귀','급강하 쪼기','광전사 · 검은 오라'] },
   kimi: { label: '키미', accent: '#d79bff', prop: '📸', idle: '리듬을 타며 찰칵찰칵', attack: '셔터·눈부신 플래시', special: '록스타 무대 조명', flow: ['카메라 셔터', '플래시 번쩍', '록스타 조명'] },
   harper: { label: '하퍼', accent: '#f0b735', prop: '⌨️', idle: '기존 외형 그대로 · 눈 밑 다크서클과 지친 표정 · 키보드를 도각도각', attack: '태양이 검게 변하고 키캡 폭발', special: '빠른 돌진과 강타', flow: ['도각도각 키보드', '검은 태양·키캡 폭발', '돌진·강타'] },
@@ -52,6 +53,7 @@ export function animationModeFor(mole, { phase = 'attack', opponentName = '', di
   if (id === 'jacob' && startsWithTie(opponentName)) return 'special';
   if (id === 'jacob') return 'idle'; // ordinary attack deliberately stays thumbs-up
   if (id === 'olivia' && (opponentName === '션' || opponentName === '키미')) return 'special';
+  if (id === 'tifari' && doubles) return 'special';
   if (id === 'kade' && doubles) return 'special';
   if (id === 'ian' && diceSum !== null && diceSum >= 7) return 'special';
   if (id === 'eden' && diceSum === 12) return 'special';
@@ -149,6 +151,18 @@ export function playCharacterSound(mole,mode='idle') {
     soundCtx ??= new Ctor();
     if (soundCtx.state==='suspended') void soundCtx.resume();
     const now=soundCtx.currentTime;
+    if (id === 'tifari' && mode !== 'idle') {
+      const wing = soundCtx.createOscillator();
+      const volume = soundCtx.createGain();
+      wing.type = 'sawtooth';
+      wing.frequency.setValueAtTime(180, now);
+      wing.frequency.linearRampToValueAtTime(290, now+.2);
+      wing.frequency.linearRampToValueAtTime(160, now+.55);
+      volume.gain.setValueAtTime(.022, now);
+      volume.gain.exponentialRampToValueAtTime(.0001, now+.6);
+      wing.connect(volume); volume.connect(soundCtx.destination);
+      wing.start(now); wing.stop(now+.6); return;
+    }
     const freqs=id==='andrew'?[392,523,659,784]:id==='kimi'?[850,1100]:id==='harper'?[300,390,280]:id==='ian'?[190,160]:id==='jacob'?[440,590,740]:[360,450];
     const gain=soundCtx.createGain(); gain.gain.setValueAtTime(0.0001,now);gain.connect(soundCtx.destination);
     gain.gain.exponentialRampToValueAtTime(mode==='idle'?.025:.055,now+.01);

@@ -550,6 +550,41 @@
       "tags": [
         "두더지"
       ]
+    },
+    {
+      "id": "tifari",
+      "name": "토니",
+      "nickname": "티파리",
+      "trait": "두더지인 척하는 파리",
+      "image": "assets/fx/plush/tifari.webp",
+      "stats": {
+        "attack": 1,
+        "defense": 8,
+        "dominance": 0,
+        "empathy": 0
+      },
+      "tags": [
+        "파리"
+      ],
+      "secret": "상대가 임원이면 공감 10, 그 외에는 방어 15. 더블이면 상대 주위를 돌며 다음 상대 공격의 공격력은 1.3배, 공감력은 0.7이 된다.",
+      "effects": [
+        {
+          "when": {
+            "opponentTag": "임원"
+          },
+          "set": {
+            "empathy": 10
+          }
+        },
+        {
+          "when": {
+            "opponentWithoutTag": "임원"
+          },
+          "set": {
+            "defense": 15
+          }
+        }
+      ]
     }
   ],
   "bosses": [
