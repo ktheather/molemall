@@ -409,15 +409,16 @@ async function animateCombat(attacker, damage, targetName, onImpact, {phase='att
   const sourceBox = art.getBoundingClientRect();
   const targetBox = target.getBoundingClientRect();
   const field = target.parentElement.getBoundingClientRect();
+  const peck = hero && fighter.id === "header" && art.classList.contains("mfx-phase-attack");
   const hitX = targetBox.left + targetBox.width * .5;
-  const hitY = targetBox.top + targetBox.height * .54;
-  const dx = hitX - (sourceBox.left + sourceBox.width * (hero ? .64 : .38));
-  const dy = hitY - (sourceBox.top + sourceBox.height * .44);
+  const hitY = targetBox.top + targetBox.height * (peck ? .22 : .54);
+  const dx = hitX - (sourceBox.left + sourceBox.width * (peck ? .90 : hero ? .64 : .38));
+  const dy = hitY - (sourceBox.top + sourceBox.height * (peck ? .89 : .44));
   const impactTime = Math.round(hasCharacterFx ? duration * .68 : 340);
   const attackMs = hasCharacterFx ? duration : 800;
   const ranged = hasCharacterFx && art.querySelector('.mfx-travel, .mfx-quill-track, .mfx-aiden-jellyfish');
-  const fraction = ranged ? .12 : .86; // close-range diagonal contact; projectiles cross the gap
-  const lunge = actor.animate([{translate:'0 0'}, {
+  const fraction = peck ? 1 : ranged ? .12 : .86; // close-range diagonal contact; projectiles cross the gap
+  const lunge = actor.animate([{translate:'0 0'}, ...(peck ? [{translate:`0 ${-sourceBox.height*.35}px`,offset:.26},{translate:`${dx*.9}px ${dy-sourceBox.height*.2}px`,offset:.50}] : []), {
     translate:`${dx*fraction}px ${dy*fraction}px`, offset:impactTime/attackMs
   }, {translate:'0 0'}], {duration:attackMs, easing:'ease-in-out'});
   art.style.setProperty('--mfx-reach', Math.abs(dx*(1-fraction))+'px');

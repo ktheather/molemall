@@ -2,7 +2,7 @@ import { CHARACTER_FX, $escape as esc } from './character-fx.js?v=arena4';
 const phases=['idle','attack','special'];
 const statTypes = [['attack','⚔️ 공격'],['defense','🛡 방어'],['dominance','👑 지배'],['empathy','💗 공감']];
 const rosterArt = {
-  header: [['header-idle'], ['header-berserker','money'], ['header-berserker','coin']],
+  header: [['header-idle'], ['header-peck'], ['header-berserker','header-shadow']],
   kimi: [['@kimi','camera'], ['@kimi','camera'], ['@kimi','guitar']],
   harper: [['harper-typing'], ['harper-charge','sun','keycaps'], ['harper-charge','sun','keycaps']],
   eden: [['@eden'], ['@eden','crown'], ['@eden','crown']],

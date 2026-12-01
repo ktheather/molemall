@@ -4,8 +4,8 @@
     {
       "id": "header",
       "name": "헤더",
-      "image": "assets/moles/plush/header.png",
-      "imageDesc": "일러스트 (heather.png)",
+      "image": "assets/fx/plush/header-idle.webp",
+      "imageDesc": "구름 가방을 멘 흰까마귀 헤더",
       "stats": {
         "attack": 9,
         "defense": 6,

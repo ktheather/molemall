@@ -353,3 +353,14 @@
   }
   .mfx-henry.mfx-phase-special .mfx-pose-attack { display: none; }
 }
+.mfx-header.mfx-phase-special {box-shadow:none}
+.mfx-header.mfx-phase-special .mfx-layers .mfx-pose-attack {display:none}
+.mfx-header.mfx-phase-attack .mfx-layers .mfx-pose-attack {filter:none;animation:crow-peck var(--mfx-duration,1s) both}
+@keyframes crow-peck {0%,100%{rotate:0deg}42%{rotate:-14deg}68%{rotate:9deg}80%{rotate:-5deg}}
+.mfx-scene.mfx-header.mfx-phase-attack .mfx-pose-attack {animation:crow-preview var(--mfx-duration,1s) both}
+@keyframes crow-preview {0%,100%{translate:-16% 0}35%{translate:-9% -18%;rotate:-12deg}68%{translate:20% -4%;rotate:10deg}}
+.mfx-header.mfx-phase-special .mfx-layers :is(.mfx-pose-shadow,.mfx-pose-special){display:block;transform-origin:50% 77%;animation:crow-grow var(--mfx-duration,1.25s) ease-out both}
+.mfx-header.mfx-phase-special .mfx-layers .mfx-pose-shadow {z-index:2;translate:-8% -12%;animation-name:crow-shadow;filter:drop-shadow(0 0 9px #060308) drop-shadow(-8px -12px 12px #24192e)}
+@keyframes crow-grow {from{scale:.79}to{scale:1.32}}
+@keyframes crow-shadow {from{scale:.79;opacity:0}to{scale:1.65;opacity:.94;filter:drop-shadow(-8px -12px 12px black) drop-shadow(10px -16px 16px #302334)}}
+.mfx-z.mfx-phase-special .mfx-z-circle {filter:drop-shadow(0 0 3px #dacbff) drop-shadow(0 0 10px #8a75ac)}

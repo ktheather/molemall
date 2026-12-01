@@ -3,7 +3,7 @@ import { battleArt } from './battle-art.js?v=arena4';
  * No game state is mutated here. Stat/turn changes live in the battle engine.
  */
 export const CHARACTER_FX = Object.freeze({
-  header: { label: '헤더', accent: '#ff5b78', prop: '🐷', idle: '분홍색 돼지 저금통을 쓰다듬는 날카로운 숏컷·세미정장 헤더', attack: '광전사로 변하며 정장이 찢어지고 거대한 돈다발로 강타', special: '너덜너덜한 정장 차림으로 붉은 분노 오라를 일으킴', flow: ['돼지 저금통 쓰담', '돈다발 폭풍', '분노 오라·강타'] },
+  header: { label:'헤더', accent:'#7560a8', prop:'🪶', idle:'구름 가방을 멘 흰까마귀', attack:'빠르게 날아올라 상대의 머리를 쪼기', special:'눈에 검은 별이 빛나며 거대화하고 등 뒤에 검은 새의 형상이 피어오름', flow:['흰까마귀','급강하 쪼기','광전사 · 검은 오라'] },
   kimi: { label: '키미', accent: '#d79bff', prop: '📸', idle: '리듬을 타며 찰칵찰칵', attack: '셔터·눈부신 플래시', special: '록스타 무대 조명', flow: ['카메라 셔터', '플래시 번쩍', '록스타 조명'] },
   harper: { label: '하퍼', accent: '#f0b735', prop: '⌨️', idle: '기존 외형 그대로 · 눈 밑 다크서클과 지친 표정 · 키보드를 도각도각', attack: '태양이 검게 변하고 키캡 폭발', special: '빠른 돌진과 강타', flow: ['도각도각 키보드', '검은 태양·키캡 폭발', '돌진·강타'] },
   eden: { label: '이든', accent: '#e5b648', prop: '👑', idle: '임원의 여유롭고 단정한 대기', attack: '손짓으로 상대를 밀어붙임', special: '금빛 권위 오라', flow: ['여유로운 임원', '압박 손짓', '황금빛 권위'] },
@@ -63,7 +63,7 @@ export function animationModeFor(mole, { phase = 'attack', opponentName = '', di
 function layers(id) {
   let extra = '';
   if(id==='jacob') extra += '<div class="mfx-orbit"><img class="mfx-toy mfx-toy-red" src="../assets/fx/toy-red.png" alt=""><img class="mfx-toy mfx-toy-green" src="../assets/fx/toy-green.png" alt=""></div><img class="mfx-ghost" src="../assets/cards/jacob-terror.webp" alt=""><span class="mfx-star-eyes" aria-hidden="true">✴ ✴</span>';
-  if(id==='header') extra += `${pose('attack','header-berserker')}${prop('money','mfx-money mfx-travel')}${prop('coin','mfx-header-coin mfx-travel')}`;
+  if(id==='header') extra += pose('attack','header-peck')+pose('shadow','header-shadow')+pose('special','header-berserker');
   if(id==='kimi') extra += `${prop('camera','mfx-camera mfx-travel')}<div class="mfx-flash"></div>${prop('guitar','mfx-concert mfx-travel')}`;
   if(id==='harper') extra += `<img class="mfx-pose mfx-pose-attack" src="../assets/cards/harper-charge.webp" alt="">${prop('sun','mfx-baby-sun')}${prop('keyboard','mfx-keyboard mfx-travel')}`;
   if(id==='eden') extra += `${prop('crown','mfx-crown mfx-travel')}<div class="mfx-gold-aura"></div>`;
