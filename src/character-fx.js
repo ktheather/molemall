@@ -3,7 +3,7 @@ import { battleArt } from './battle-art.js?v=arena4';
  * No game state is mutated here. Stat/turn changes live in the battle engine.
  */
 export const CHARACTER_FX = Object.freeze({
-  tifari: {label:'토니',accent:'#69afa4',prop:'🪰',idle:'두더지 탈을 쓴 파리',attack:'날개를 떨며 돌진',special:'더블 · 상대 주위를 웽웽 돌기',flow:['두더지로 위장','날갯짓','상대 주위 선회']},
+  tifari: {label:'토니',accent:'#69afa4',prop:'🪰',idle:'두더지 탈을 쓴 파리',attack:'날개를 떨며 제자리에서 돌고 말풍선을 쏟아냄',special:'더블 · 상대 주위를 웽웽 돌기',flow:['두더지로 위장','날갯짓','상대 주위 선회']},
   header: { label:'헤더', accent:'#7560a8', prop:'🪶', idle:'구름 가방을 멘 흰까마귀', attack:'빠르게 날아올라 머리를 쪼면 금화가 사방으로 튐', special:'눈에 검은 별이 빛나며 거대화하고 등 뒤에 검은 새의 형상이 피어오름', flow:['흰까마귀','급강하 쪼기','광전사 · 검은 오라'] },
   kimi: { label: '키미', accent: '#d79bff', prop: '📸', idle: '리듬을 타며 찰칵찰칵', attack: '셔터·눈부신 플래시', special: '록스타 무대 조명', flow: ['카메라 셔터', '플래시 번쩍', '록스타 조명'] },
   harper: { label: '하퍼', accent: '#f0b735', prop: '⌨️', idle: '기존 외형 그대로 · 눈 밑 다크서클과 지친 표정 · 키보드를 도각도각', attack: '태양이 검게 변하고 키캡 폭발', special: '빠른 돌진과 강타', flow: ['도각도각 키보드', '검은 태양·키캡 폭발', '돌진·강타'] },
@@ -70,7 +70,17 @@ export function coinBurst() {
   }).join('');
   return `<span class="peck-coins" aria-hidden="true">${coins}</span>`;
 }
-function layers(id) {
+function tonyChatter() {
+  const sounds = ['웽!', '웅웅', '애앵!', '웽웽', '앵!', '붕!'];
+  return Array.from({length:36}, (_,i) => {
+    const angle = i * 2.4;
+    const radius = 0.73 + (i % 4) * 0.08;
+    const x = 50 + Math.cos(angle) * 39 * radius;
+    const y = 46 + Math.sin(angle) * 37 * radius;
+    return `<span class="tony-bubble" aria-hidden="true" style="left:${x}%;top:${y}%;--beat:${i/50};--tilt:${(i%5-2)*5}deg">${sounds[i%sounds.length]}</span>`;
+  }).join('');
+}
+function layers(id, mode) {
   let extra = '';
   if(id==='jacob') extra += '<div class="mfx-orbit"><img class="mfx-toy mfx-toy-red" src="../assets/fx/toy-red.png" alt=""><img class="mfx-toy mfx-toy-green" src="../assets/fx/toy-green.png" alt=""></div><img class="mfx-ghost" src="../assets/cards/jacob-terror.webp" alt=""><span class="mfx-star-eyes" aria-hidden="true">✴ ✴</span>';
   if(id==='header') extra += pose('attack','header-peck')+pose('shadow','header-shadow')+pose('special','header-berserker');
@@ -87,6 +97,7 @@ function layers(id) {
   if(id==='z') extra += `${pose('attack','z-spikes')}${Array.from({length:12},(_,i)=>`<span class="mfx-quill-track" style="--angle:${i*30}deg">${prop('quill','mfx-z-quill')}</span>`).join('')}${prop('summon-circle','mfx-z-circle')}${prop('header-berserker','mfx-z-drop mfx-drop')}`;
   if(id==='l') extra += `${pose('attack','l-reveal')}${prop('louis-venom','mfx-poison mfx-travel')}`;
   if(id==='andrew') extra += `${pose('salute','andrew-salute')}${pose('discipline','andrew-discipline')}${pose('attack','andrew-kick')}${prop('ball','mfx-andrew-kick mfx-travel')}${prop('trumpet','mfx-andrew-fanfare')}${prop('banner','mfx-andrew-banner mfx-grow')}`;
+  if (id === 'tifari' && mode === 'attack') extra = tonyChatter();
   if(!extra) extra += '<div class="mfx-magic" aria-hidden="true">✧ ✨ ✧</div>';
   return `<div class="mfx-layers" aria-hidden="true">${extra}<span class="mfx-attack-swish"></span></div>`;
 }
@@ -102,7 +113,7 @@ export function createScene(mole, { mode = 'idle', opponentName = '', compact = 
   return `<div class="mfx-scene mfx-${id} mfx-phase-${mode}${compact?' mfx-compact':''}" data-opponent="${specialOpponent}" style="--mfx-accent:${fx?.accent || '#e9b368'}">
       <div class="mfx-floor"></div><div class="mfx-sparkles" aria-hidden="true">✦　✧　✦</div>
       <img class="mfx-mole-img mfx-base-pose" src="../${$escape(imgSrc)}" alt="${$escape(mole?.name)}" loading="eager">
-      ${layers(id)}${id === "header" && mode === "attack" ? coinBurst() : ""}
+      ${layers(id,mode)}${id === "header" && mode === "attack" ? coinBurst() : ""}
     </div>`;
 }
 export function mountCombatCharacter(root, mole) {
@@ -133,7 +144,7 @@ export function animateCharacter(mole, {
   if (!root.classList.contains('mfx-battle-root')) mountCombatCharacter(root, mole);
   const mode = animationModeFor(mole, {phase, opponentName, diceSum, doubles, previousDiceSum});
   root.querySelector('.mfx-layers')?.remove();
-  root.insertAdjacentHTML('beforeend',layers(mole.id));
+  root.insertAdjacentHTML('beforeend',layers(mole.id,mode));
   const actor = root.querySelector(':scope > .mfx-base-pose');
   const restingSrc = actor?.src;
   if (actor && mole.id === 'olivia') actor.src = `../assets/cards/olivia-${oliviaPose(mode, opponentName)}.webp`;

@@ -418,7 +418,7 @@ async function animateCombat(attacker, damage, targetName, onImpact, {phase='att
   const impactTime = Math.round(hasCharacterFx ? duration * .68 : 340);
   const attackMs = hasCharacterFx ? duration : 800;
   const ranged = hasCharacterFx && art.querySelector('.mfx-travel, .mfx-quill-track, .mfx-aiden-jellyfish');
-  const buzzing = fighter.id === 'tifari' && art.classList.contains('mfx-phase-special');
+  const buzzing = fighter.id === 'tifari';
   const fraction = buzzing ? 0 : peck ? 1 : ranged ? .12 : .86; // close-range diagonal contact; projectiles cross the gap
   const lunge = actor.animate([{translate:'0 0'}, ...(peck ? [{translate:`0 ${-sourceBox.height*.35}px`,offset:.26},{translate:`${dx*.9}px ${dy-sourceBox.height*.2}px`,offset:.50}] : []), {
     translate:`${dx*fraction}px ${dy*fraction}px`, offset:impactTime/attackMs

@@ -384,3 +384,17 @@
 .mfx-scene .peck-coins {left:89%;top:72%}
 .mfx-scene .peck-coins i {animation-delay:calc(var(--mfx-duration,1s)*.68)}
 @keyframes peck-scatter {0%{opacity:0;transform:scale(.25)}12%{opacity:1}74%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(175deg) scale(.75)}}
+.mfx-tifari.mfx-phase-attack > .mfx-base-pose {
+  animation:tony-spin calc(var(--mfx-duration,1s) / 4) linear 4;
+}
+@keyframes tony-spin {
+  0% {rotate:y 0deg;scale:1}
+  50% {rotate:y 180deg;scale:1.035 .98}
+  100% {rotate:y 360deg;scale:1}
+}
+.mfx-tifari.mfx-phase-attack .mfx-layers {z-index:8}
+.tony-bubble {position:absolute;padding:.23em .55em;border:2px solid #49302f;border-radius:48% 45% 43% 25%;background:#ffefad;color:#38272b;box-shadow:1px 2px #48253866;white-space:nowrap;font:900 clamp(11px,1.2vw,17px)/1.15 system-ui,sans-serif;pointer-events:none;rotate:var(--tilt);translate:-50% -50%;animation:tony-pop calc(var(--mfx-duration,1s)*.28) ease-out calc(var(--mfx-duration,1s)*var(--beat)) both}
+.tony-bubble:nth-child(3n){background:#dbfff2}
+.tony-bubble:nth-child(3n+1){background:#ffe4e9}
+.tony-bubble::after {content:'';position:absolute;left:20%;bottom:-5px;width:6px;height:6px;background:inherit;border-bottom:2px solid #49302f;border-right:2px solid #49302f;transform:skew(-18deg) rotate(40deg)}
+@keyframes tony-pop {0%{opacity:0;scale:.5}15%{opacity:1;scale:1.12}65%{opacity:1;scale:1}100%{opacity:0;translate:-50% -85%}}
